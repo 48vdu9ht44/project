@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fisherfleet - Premium Seafood</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f9fafb;
+      margin: 0;
+    }
+    /* Top banner */
+    .top-banner {
+      background: linear-gradient(135deg, #036, #0584b0);
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+      padding: 0.5rem 0;
+    }
+    .top-banner-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 20s linear infinite;
+    }
+    @keyframes marquee {
+      0% {transform: translateX(0);}
+      100% {transform: translateX(-100%);}
+    }
+    /* Singapore 60th banner */
+    .sg60-header {
+      background-color: #c8102e;
+      color: white;
+      font-weight: 700;
+      font-size: 1.4rem;
+      text-align: center;
+      padding: 10px 1rem;
+      user-select: none;
+      box-shadow: 0 4px 8px rgba(200, 16, 46, 0.4);
+    }
+    /* Logo */
+    #logo-section {
+      text-align: center;
+      margin: 2.5rem 0 2rem 0;
+    }
+    #logo-section img {
+      max-width: 220px;
+      height: auto;
+      display: inline-block;
+    }
+    /* Navigation */
+    nav {
+      background: white;
+      box-shadow: 0 1px 6px rgb(0 0 0 / 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.75rem;
+    }
+    nav a {
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 1rem;
+      padding: 0.75rem 1.25rem;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    nav a:hover {
+      color: #036;
+    }
+    nav .disabled {
+      color: #999;
+      cursor: default;
+    }
+    nav .submenu {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 160px;
+      padding: 0.5rem 0;
+      border-radius: 0 0 0.5rem 0.5rem;
+      box-shadow: 0 4px 15px rgb(0 0 0 / 0.15);
+      z-index: 500;
+      margin-top:6px;
+    }
+    nav .nav-item:hover .submenu {
+      display: block;
+    }
+    nav .submenu a {
+      display: block;
+      padding: 0.5rem 1rem;
+      font-weight: 500;
+      color: #1e293b;
+    }
+    nav .submenu a:hover {
+      background-color: #036;
+      color: white;
+    }
+    /* Hero Section */
+    .hero-section {
+      max-width: 1100px;
+      margin: 2rem auto 3rem auto;
+      display: flex;
+      gap: 2rem;
+      background: linear-gradient(135deg, #0a97a9, #0c6b94, #0a397f);
+      border-radius: 1rem;
+      box-shadow: 0 6px 20px rgba(12, 41, 78, 0.5);
+      color: white;
+      overflow: hidden;
+      user-select: none;
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      flex: 1 1 45%;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 3rem;
+      line-height: 1.2;
+      white-space: pre-line;
+    }
+    .hero-slideshow-box {
+      flex: 1 1 50%;
+      position: relative;
+      border: 5px solid #fff;
+      border-radius: 1rem;
+      overflow: hidden;
+      min-height: 360px;
+      margin: auto 2rem auto auto;
+    }
+    .hero-slideshow-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      user-select: none;
+      pointer-events: none;
+      border-radius: 1rem;
+    }
+    .hero-slideshow-box img.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    @media (max-width: 768px) {
+      .hero-section {
+        flex-direction: column;
+      }
+      .hero-text,
+      .hero-slideshow-box {
+        flex: 1 1 100%;
+        margin: 0 auto;
+      }
+      .hero-slideshow-box {
+        max-width: 90vw;
+        height: 240px;
+      }
+      .hero-text {
+        font-size: 2rem;
+        padding: 2rem;
+        text-align: center;
+      }
+    }
+    /* Products */
+    .products-section {
+      max-width: 1100px;
+      margin: 0 auto 3rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 1.75rem;
+      user-select: none;
+      padding: 0 1rem;
+    }
+    .product-card {
+      position: relative;
+      height: 320px;
+      border-radius: 1rem;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+      color: white;
+      font-weight: 800;
+      font-size: 1.7rem;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.8rem 2rem;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+    .product-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 81, 140, 0.5);
+      mix-blend-mode: multiply;
+      border-radius: 1rem;
+      z-index: 0;
+      transition: background 0.3s ease;
+    }
+    .product-card:hover .overlay {
+      background: rgba(0, 81, 140, 0.75);
+    }
+    .product-card.prawn,
+    .product-card.chilled {
+      filter: brightness(0.6);
+      cursor: default;
+    }
+    .product-card .label {
+      position: relative;
+      z-index: 1;
+      user-select: none;
+    }
+    .coming-soon {
+      margin-top: 0.75rem;
+      background: #ff9a4d;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      display: inline-block;
+      color: white;
+    }
+    /* Why choose */
+    #why-choose {
+      max-width: 1100px;
+      margin: 0 auto 4rem auto;
+      background: linear-gradient(135deg,#0a97a9 60%,#0c6b94 100%);
+      border-radius: 1rem;
+      box-shadow: 0 12px 30px rgba(12,40,89,.6);
+      color: white;
+      padding: 3rem 3rem 2rem;
+      user-select: none;
+    }
+    #why-choose h2 {
+      font-weight: 900;
+      font-size: 2.75rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      user-select: none;
+    }
+    #why-choose ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 1.75rem;
+      user-select: none;
+    }
+    #why-choose li {
+      font-weight: 700;
+      font-size: 1.3rem;
+      position: relative;
+      padding-left: 2.5rem;
+    }
+    #why-choose li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.75rem;
+      color: #ff9a4d;
+    }
+    /* Contact */
+    #contact {
+      max-width: 1100px;
+      margin: 0 auto 2rem auto;
+      padding: 2rem 2rem;
+      background: #e6f5fb;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      color: #0e2f49;
+      text-align: center;
+      user-select: none;
+    }
+    #contact h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    #contact p {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    #contact a {
+      color: #036;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    /* Footer */
+    footer {
+      background: #0c3b5d;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      user-select: none;
+      font-size: 0.9rem;
+    }
+    /* WhatsApp button */
+    .whatsapp {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #036;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(0,54,91,.7);
+      color: white;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      z-index: 1000;
+      transition: background-color 0.3s ease;
+    }
+    .whatsapp:hover {
+      background-color: #ff9a4d;
+      box-shadow: 0 0 30px rgba(255,154,77,.8);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top scrolling banner -->
+  <div class="top-banner" aria-label="Company values scrolling banner">
+    <div class="top-banner-text">
+      Premium seafood • Handpicked • Quality Assured • Fresh from Source • Islandwide Delivery • Trusted by Chefs &amp; Restaurants • Premium seafood • Handpicked • Quality Assured • Fresh from Source • Islandwide Delivery • Trusted by Chefs &amp; Restaurants
+    </div>
+  </div>
+
+  <!-- Singapore 60 banner -->
+  <div class="sg60-header" role="banner" aria-live="polite">
+    🇸🇬 Honoring 60 years of resilience, innovation, and harmony — Majulah Singapura! 🇸🇬
+  </div>
+
+  <!-- Logo -->
+  <section id="logo-section" aria-label="Site Logo">
+    <img src="logo.jpg" alt="Fisherfleet logo" />
+  </section>
+
+  <!-- Navigation -->
+  <nav role="navigation" aria-label="Primary navigation">
+    <div class="nav-container">
+      <a href="#">Home</a>
+      <a href="#">Our Story</a>
+      <div class="nav-item" tabindex="0">
+        <a href="#" aria-haspopup="true">Crabs ▾</a>
+        <div class="submenu" aria-label="Crabs submenu">
+          <a href="#crabs">Sri Lankan Mud Crabs</a>
+          <a href="#crabs">Dungeness Crab</a>
+          <a href="#crabs">Snow Crab</a>
+        </div>
+      </div>
+      <a href="#lobsters">Lobsters</a>
+      <a href="#clams">Clams</a>
+      <span class="disabled" aria-disabled="true">Prawns <span class="coming-soon">Coming Soon</span></span>
+      <span class="disabled" aria-disabled="true">Chilled <span class="coming-soon">Coming Soon</span></span>
+      <a href="https://wa.me/6588780095" target="_blank" class="btn-order">Order Online</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" aria-label="Introduction to Fisherfleet">
+    <div class="hero-text">
+      Delight your diners with Fisherfleet’s premium seafood selection
+    </div>
+    <div class="hero-slideshow-box" aria-hidden="true">
+      <img src="hero1.jpg" alt="Fresh seafood image 1" class="active" />
+      <img src="hero2.jpg" alt="Fresh seafood image 2" />
+      <img src="hero3.jpg" alt="Fresh seafood image 3" />
+      <img src="hero4.jpg" alt="Fresh seafood image 4" />
+      <img src="hero5.jpg" alt="Fresh seafood image 5" />
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products-section" aria-label="Product categories">
+    <div class="product-card" style="background-image: url('crab1.jpg');">
+      <div class="overlay"></div>
+      <div class="label">Crabs</div>
+    </div>
+    <div class="product-card" style="background-image: url('lobster1.jpg');">
+      <div class="overlay"></div>
+      <div class="label">Lobsters</div>
+    </div>
+    <div class="product-card" style="background-image: url('clam1.jpg');">
+      <div class="overlay"></div>
+      <div class="label">Clams</div>
+    </div>
+    <div class="product-card prawn" style="background-image: url('prawn-placeholder.jpg'); filter: brightness(0.7); cursor: default;">
+      <div class="overlay"></div>
+      <div class="label">Prawns <span class="coming-soon">Coming Soon</span></div>
+    </div>
+    <div class="product-card chilled" style="background-image: url('chilled.jpg'); filter: brightness(0.7); cursor: default;">
+      <div class="overlay"></div>
+      <div class="label">Chilled <span class="coming-soon">Coming Soon</span></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Section -->
+  <section id="why-choose" aria-label="Why Choose Fisherfleet?">
+    <h2>Why Choose Fisherfleet?</h2>
+    <ul>
+      <li>Premium grading: Handpicked and expertly sorted seafood</li>
+      <li>Consistent freshness: Daily quality checks</li>
+      <li>Networks: Sustainably sourced and air-flown</li>
+      <li>Reliable delivery: On-time every time</li>
+    </ul>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" aria-label="Contact information">
+    <h2>Contact Fisherfleet</h2>
+    <p>Ready to serve you with premium seafood</p>
+    <div>
+      <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/6588780095" target="_blank">+65 8878 0095</a></p>
+      <p><i class="fas fa-envelope"></i> Email: <a href="mailto:sales@fisher.sg">sales@fisher.sg</a></p>
+    </div>
+    <div style="max-width:900px;margin:1.5rem auto; border-radius:1rem; overflow:hidden; box-shadow:0 0 30px rgba(0, 0, 0, 0.1);">
+      <iframe src="https://maps.google.com/maps?q=Singapore&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=&amp;output=embed" style="width:100%;height:400px;border:none;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div style="background:#064775;color:#e0e0e0;text-align:center;padding:1rem;font-size:0.9rem;">
+      &copy; 2024 Fisherfleet. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/6588780095" target="_blank" class="whatsapp" aria-label="WhatsApp Support">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // Slideshow for hero banner
+    const slides = document.querySelectorAll(".hero-slideshow-box img");
+    let slideIndex = 0;
+    setInterval(() => {
+      slides.forEach((slide) => slide.classList.remove("active"));
+      slideIndex = (slideIndex + 1) % slides.length;
+      slides[slideIndex].classList.add("active");
+    }, 4000);
+
+    // Smooth scroll navigation
+    document.querySelectorAll('nav a[href^="#"]').forEach((anchor) =>
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      })
+    );
+  </script>
+
+</body>
+</html>
+
